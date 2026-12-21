@@ -337,11 +337,11 @@ service cloud.firestore {
           && isValidId(commentId)
           && isValidComment(incoming())
           && incoming().createdAt == request.time
-          && exists(sharedProjectPath(shareToken))
           && (
-            (isVerifiedUser() && getSharedProject(shareToken).ownerUid == request.auth.uid)
+            isSharedProjectOwnerAfter(shareToken)
             || (
-              getSharedProject(shareToken).clientCommentsEnabled == true
+              exists(sharedProjectPath(shareToken))
+              && getSharedProject(shareToken).clientCommentsEnabled == true
               && incoming().isOwner == false
               && incoming().resolved == false
             )
